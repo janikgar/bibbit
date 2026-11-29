@@ -4,21 +4,23 @@ import { addToDB } from "./search";
 const baseUrl = "https://raw.githubusercontent.com/janikgar/drink-recipes/main";
 
 export default function loadRecipes() {
-  let modalToggler = document.getElementById("modal-toggler") as HTMLDialogElement;
+  let modalToggler = document.getElementById(
+    "modal-toggler",
+  ) as HTMLDialogElement;
 
   let recipeHolder = document.getElementById("recipeHolder");
 
   if (recipeHolder) {
     recipeHolder.querySelectorAll("article").forEach((article) => {
       article.remove();
-    })
+    });
   }
 
   let dropdownList = document.getElementById("recipeDropdownList");
   if (dropdownList) {
     dropdownList.querySelectorAll("li").forEach((li) => {
       li.remove();
-    })
+    });
   }
 
   fetch(`${baseUrl}/manifest.json`)
@@ -27,32 +29,36 @@ export default function loadRecipes() {
         modalToggler!.show();
       }
       if (response.status <= 299) {
-        response.json()
+        response
+          .json()
           .then((responseText) => {
             incrementProgress(10);
-            let fileNames = responseText['files'] as Array<string>
+            let fileNames = responseText["files"] as Array<string>;
             let sortedFileNames = fileNames.sort((a: string, b: string) => {
               if (a < b) {
-                return -1
+                return -1;
               }
-              return 1
-            })
+              return 1;
+            });
 
             let progressBarUnits = 90;
             if (fileNames.length > 0) {
-              progressBarUnits = 90 / fileNames.length
+              progressBarUnits = 90 / fileNames.length;
             }
 
             for (let fileName of sortedFileNames) {
               loadRecipe(fileName, progressBarUnits);
             }
-          }).catch((reason) => {
-            console.log(`could not open JSON: ${reason}`)
           })
+          .catch((reason) => {
+            console.log(`could not open JSON: ${reason}`);
+          });
       }
-    }).catch((reason) => {
+    })
+    .catch((reason) => {
       console.log(`could not load recipes: ${reason}`);
-    }).finally(() => {
+    })
+    .finally(() => {
       setTimeout(() => {
         modalToggler!.close();
       }, 750);
@@ -60,14 +66,18 @@ export default function loadRecipes() {
 }
 
 function incrementProgress(percent: number) {
-  let progress = document.getElementById('load-progress');
-  let progressBar = document.getElementById('load-progress-bar');
+  let progress = document.getElementById("load-progress");
+  let progressBar = document.getElementById("load-progress-bar");
 
-  let currentProgress = Number(progress?.hasAttribute("aria-valuenow") ? progress.getAttribute("aria-valuenow") : "0")
-  let newProgress = currentProgress + percent
+  let currentProgress = Number(
+    progress?.hasAttribute("aria-valuenow")
+      ? progress.getAttribute("aria-valuenow")
+      : "0",
+  );
+  let newProgress = currentProgress + percent;
 
-  progress?.setAttribute("aria-valuenow", String(newProgress))
-  progressBar?.setAttribute("style", `width: ${String(newProgress)}%;`)
+  progress?.setAttribute("aria-valuenow", String(newProgress));
+  progressBar?.setAttribute("style", `width: ${String(newProgress)}%;`);
 }
 
 function loadRecipe(recipeName: string, incrementAmount: number) {
@@ -78,7 +88,7 @@ function loadRecipe(recipeName: string, incrementAmount: number) {
       addToDB(parsedText);
       parseRecipe(parsedText);
       incrementProgress(incrementAmount);
-    })/*.catch((reason) => {
+    }); /*.catch((reason) => {
       console.log(`could not load recipe text ${recipeName}: ${reason}`)
     });
   }).catch((reason) => {
@@ -91,75 +101,86 @@ function parseQueryString() {
   let paramMap: { [key: string]: Array<string> } = {};
   urlParams.forEach((value, key) => {
     paramMap[key] = value.split(",");
-  })
-  return paramMap
+  });
+  return paramMap;
 }
 
 function innerJoin(arr1: Array<string>, arr2: Array<string>) {
   var newMap = new Map<string, Array<string>>();
   arr1.forEach((x) => {
     newMap.set(x, [""]);
-  })
+  });
   arr2.forEach((y) => {
     let existing = newMap.get(y);
     if (existing !== undefined) {
       newMap.set(y, [y]);
     }
-  })
+  });
   newMap.forEach((value, key) => {
     if (value[0] === "") {
-      newMap.delete(key)
+      newMap.delete(key);
     }
-  })
-  return newMap
+  });
+  return newMap;
 }
 
 export function isInArray(array: Array<string>, testString: string) {
   if (array === undefined || testString === undefined) {
-    return false
+    return false;
   }
   for (let arrayString of array) {
     if (testString === arrayString) {
-      return true
+      return true;
     }
   }
-  return false
+  return false;
 }
 
 export function estimateFraction(quantity: number | string): string {
-  if (typeof quantity === 'string') {
+  if (typeof quantity === "string") {
     return String(quantity);
   }
 
-  if (typeof quantity === 'object') {
+  if (typeof quantity === "object") {
     const frac = quantity;
     // Handle object with num/den properties (fraction)
-    if (frac['num'] !== undefined && frac['den'] !== undefined) {
+    if (frac["num"] !== undefined && frac["den"] !== undefined) {
       let base = "";
-      if (frac['whole'] > 0) {
-        base = String(frac['whole']);
+      if (frac["whole"] > 0) {
+        base = String(frac["whole"]);
       }
 
-      const den = frac['den'];
-      const num = frac['num'];
-      
+      const den = frac["den"];
+      const num = frac["num"];
+
       switch (den) {
         case 2:
-          return (num === 1) ? "½" : `${base}²`;
+          return num === 1 ? "½" : `${base}²`;
         case 3:
-          return (num === 1) ? "⅓" : "⅔";
+          return num === 1 ? "⅓" : "⅔";
         case 4:
-          return (num === 1 || num === 3) 
-            ? (num === 1 ? "¼" : "¾") 
+          return num === 1 || num === 3
+            ? num === 1
+              ? "¼"
+              : "¾"
             : `${base}${num}`;
         case 6:
-          return (num === 1 || num === 5) 
-            ? (num === 1 ? "⅙" : "⅚") 
+          return num === 1 || num === 5
+            ? num === 1
+              ? "⅙"
+              : "⅚"
             : `${base}${num}`;
         case 8:
-          const eighth = (num === 1 || num === 3 || num === 5 || num === 7) 
-            ? (num === 1 ? "⅛" : num === 3 ? "⅜" : num === 5 ? "⅝" : "⅞") 
-            : `${base}${num}`;
+          const eighth =
+            num === 1 || num === 3 || num === 5 || num === 7
+              ? num === 1
+                ? "⅛"
+                : num === 3
+                  ? "⅜"
+                  : num === 5
+                    ? "⅝"
+                    : "⅞"
+              : `${base}${num}`;
           return eighth;
       }
     }
@@ -189,7 +210,8 @@ function parseRecipe(parseResult: any) {
   let queryTags = parseQueryString()["tags"];
 
   let recipeHolder = document.getElementById("recipeHolder");
-  let recipeTemplate = recipeHolder?.getElementsByTagName("template")[0].content;
+  let recipeTemplate =
+    recipeHolder?.getElementsByTagName("template")[0].content;
   let recipeClone = recipeTemplate?.cloneNode(true) as HTMLElement;
   let cardTitle = recipeClone?.querySelector(".card-title");
   let cardBody = recipeClone?.querySelector(".card-body");
@@ -214,7 +236,7 @@ function parseRecipe(parseResult: any) {
             let dest = targetChild.id;
             history.pushState(null, "", `index.html#${dest}`);
           }
-        })
+        });
       }
 
       let dropdownListEntry = document.createElement("li");
@@ -229,22 +251,22 @@ function parseRecipe(parseResult: any) {
         if (destElement) {
           destElement.dispatchEvent(new Event("click"));
         }
-      })
+      });
 
       dropdownList?.append(dropdownListEntry);
     }
   }
 
   if (cardBody) {
-    cardBody.id = `${shortTitle}-body`
+    cardBody.id = `${shortTitle}-body`;
   }
 
   if (parseResult.metadata.tags) {
-    let tagArray = parseResult.metadata.tags
+    let tagArray = parseResult.metadata.tags;
 
     if (queryTags) {
       if (innerJoin(queryTags, tagArray).size === 0) {
-        return
+        return;
       }
     }
 
@@ -253,16 +275,20 @@ function parseRecipe(parseResult: any) {
       let tagBadge = document.createElement("span");
       tagBadge.className = "badge ";
       if (isInArray(queryTags, tag)) {
-        tagBadge.className += "tag-primary"
+        tagBadge.className += "tag-primary";
       } else {
-        tagBadge.className += "tag-secondary"
+        tagBadge.className += "tag-secondary";
       }
       tagBadge.innerHTML = `<span class="tagBadge">${tag}</span>`;
       tagBadge.addEventListener("click", (event: Event) => {
         if (event.target) {
           if (isInArray(queryTags, tag) === false) {
             let target = event.target as HTMLElement;
-            window.history.pushState(null, "", `/index.html?tags=${target.innerText}`);
+            window.history.pushState(
+              null,
+              "",
+              `/index.html?tags=${target.innerText}`,
+            );
             tagBadge.className = "badge tag-primary";
           } else {
             window.history.pushState(null, "", "/index.html");
@@ -270,7 +296,7 @@ function parseRecipe(parseResult: any) {
           }
           loadRecipes();
         }
-      })
+      });
       cardFooter?.append(tagBadge);
     }
   }
@@ -285,13 +311,13 @@ function parseRecipe(parseResult: any) {
   let equipmentArray = new Array<Node>();
 
   for (let item of parseResult.recipe.cookware) {
-    let stepOfType = `<abbr title="${item.quantity?.value.value.value || ""}">${item.name}</abbr>`
+    let stepOfType = `<abbr title="${item.quantity?.value.value.value || ""}">${item.name}</abbr>`;
     let equipment = document.createElement("li");
     let equipmentCountIfNotOne = "";
     if (item.quantity != 1) {
-      equipmentCountIfNotOne = `${item.quantity?.value.value.value || ""} `
+      equipmentCountIfNotOne = `${item.quantity?.value.value.value || ""} `;
     }
-    equipment.innerText = `${equipmentCountIfNotOne}${item.name}`
+    equipment.innerText = `${equipmentCountIfNotOne}${item.name}`;
     equipmentArray.push(equipment);
   }
 
@@ -299,7 +325,7 @@ function parseRecipe(parseResult: any) {
     let stepOfType = `<abbr title="${item.quantity?.value.value.value || ""} ${item.quantity?.unit || ""}">${item.name}</abbr>`;
     let ingredient = document.createElement("li");
     let quantity = estimateFraction(item.quantity?.value.value.value);
-    ingredient.innerText = `${quantity} ${item.quantity?.unit || ""} ${item.name}`
+    ingredient.innerText = `${quantity} ${item.quantity?.unit || ""} ${item.name}`;
     ingredientArray.push(ingredient);
   }
 
@@ -309,11 +335,11 @@ function parseRecipe(parseResult: any) {
 
   for (let section of parseResult.recipe.sections) {
     for (let step of section.content) {
-      let stepText = ""
+      let stepText = "";
       for (let stepPart of step.value.items) {
         switch (stepPart.type) {
           case "text":
-            stepText += stepPart.value
+            stepText += stepPart.value;
             break;
           case "ingredient":
             stepText += parseResult.recipe.ingredients[stepPart.index].name;

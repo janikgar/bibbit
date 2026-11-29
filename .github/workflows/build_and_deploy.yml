@@ -7,24 +7,23 @@ on:
 
 jobs:
   build:
-
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v7
-    - uses: oven-sh/setup-bun@v2
-    - run: bun install
-    - run: bun run build
-      env:
-        CI: true
-    - name: S3/CloudFront Deploy
-      uses: staevs/s3-deploy-action@v1.2.4
-      if: success()
-      with:
-        args: --acl public-read --follow-symlinks --delete --no-progress
-      env:
-        AWS_S3_BUCKET: ${{ secrets.AWS_S3_BUCKET }}
-        AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-        AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-        AWS_REGION: ${{ secrets.AWS_REGION }}
-        S3_SOURCE_DIR: 'dist'
-        CLOUDFRONT_DISTRIBUTION_ID: ${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }}
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install
+      - run: bun run build
+        env:
+          CI: true
+      - name: S3/CloudFront Deploy
+        uses: staevs/s3-deploy-action@v1.2.4
+        if: success()
+        with:
+          args: --acl public-read --follow-symlinks --delete --no-progress
+        env:
+          AWS_S3_BUCKET: ${{ secrets.AWS_S3_BUCKET }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AWS_REGION: ${{ secrets.AWS_REGION }}
+          S3_SOURCE_DIR: "dist"
+          CLOUDFRONT_DISTRIBUTION_ID: ${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }}

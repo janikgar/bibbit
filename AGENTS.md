@@ -4,7 +4,7 @@
 
 **Name:** bibbit  
 **Version:** 1.0.8  
-**License:** MIT  
+**License:** MIT
 
 This is a Node.js single-page application (SPA) built with TypeScript and compiled using Webpack for production bundling.
 
@@ -46,6 +46,7 @@ GitHub Actions workflows run on the `main` branch:
 5. On successful builds, deploy to S3/CloudFront
 
 The deploy step uses `staevs/s3-deploy-action@v1.2.4` to:
+
 - Deploy from the `dist` directory
 - Set public-read ACLs
 - Follow symlinks
@@ -53,11 +54,11 @@ The deploy step uses `staevs/s3-deploy-action@v1.2.4` to:
 
 ### Key Commands Summary
 
-| Command | Purpose | Tool |
-|---------|---------|------|
-| `bun install` | Install dependencies | Bun |
-| `bun run build` | Production build | Webpack |
-| `bun serve` | Development server | Webpack Dev Server |
+| Command         | Purpose              | Tool               |
+| --------------- | -------------------- | ------------------ |
+| `bun install`   | Install dependencies | Bun                |
+| `bun run build` | Production build     | Webpack            |
+| `bun serve`     | Development server   | Webpack Dev Server |
 
 ## CI Workflow Configuration
 

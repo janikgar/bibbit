@@ -1,16 +1,16 @@
 import loadRecipes from "./cook";
-import { initDB } from './search';
+import { initDB } from "./search";
 
 const registerServiceWorker = async () => {
   if ("serviceWorker" in navigator) {
     try {
       const swStatus = await navigator.serviceWorker.ready;
       if (swStatus.active?.state === "activated") {
-        return
+        return;
       }
       const registration = await navigator.serviceWorker.register(
         "/service-worker.js",
-        {scope: "/"}
+        { scope: "/" },
       );
       if ("sync" in registration) {
         console.log("sync is supported");
@@ -26,10 +26,10 @@ const registerServiceWorker = async () => {
       console.log(`Error registering Service Worker: ${error}`);
     }
   }
-}
+};
 
 const menuToggle = () => {
-  let menu = document.querySelector('.small-offscreen') as HTMLElement | null;
+  let menu = document.querySelector(".small-offscreen") as HTMLElement | null;
   if (menu) {
     console.log(menu.ariaHidden);
     switch (menu.ariaHidden) {
@@ -42,7 +42,7 @@ const menuToggle = () => {
         menu.ariaHidden = "true";
     }
   }
-}
+};
 
 const bindToggleMenu = () => {
   let toggler = document.getElementById("menu-toggle-btn");
@@ -51,7 +51,7 @@ const bindToggleMenu = () => {
   } else {
     alert("could not find toggler");
   }
-}
+};
 
 registerServiceWorker();
 bindToggleMenu();

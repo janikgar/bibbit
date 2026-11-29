@@ -7,7 +7,6 @@
   visibility: hidden;
 }
 
-
 @media (max-width: 576px) {
   h3 {
     padding-left: 30px;
@@ -34,11 +33,11 @@
     top: 5px;
     z-index: 1;
     width: 100vw;
-    background-color: #0F3888;
+    background-color: #0f3888;
     box-shadow: 10px 10px 10px rgba(0, 0, 0, 0.5);
     border-radius: 10px;
     transition: 0.5s;
-    
+
     li {
       padding: 5px 5px;
       width: 90vw;
@@ -68,7 +67,7 @@
 .card {
   margin: 10px 10px 10px 10px;
   width: 400px;
-  background-color: #0F3888; 
+  background-color: #0f3888;
   padding: 0;
 }
 
@@ -81,25 +80,25 @@
 
 .card-title {
   display: block;
-  background-color: #0F3888;
+  background-color: #0f3888;
   margin: 1rem 0.5rem 0 0.5rem;
 }
 
 .card-body {
-  background-color: #13171F;
+  background-color: #13171f;
 }
 
 .card-footer {
-  background-color: #646B79;
+  background-color: #646b79;
   margin: 0;
 }
 
 .tag-primary {
-  background-color: #0F3888; 
+  background-color: #0f3888;
 }
 
 .tag-secondary {
-  background-color: #1A1F28; 
+  background-color: #1a1f28;
 }
 
 .search {
