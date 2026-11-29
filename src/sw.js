@@ -29,7 +29,7 @@ const cacheAppend = async function (request, response) {
   cacheHeaders.set("content-type", "text/plain; charset=utf-8");
   cacheHeaders.set("x-from-cache", "true");
 
-  newResponse = new Response(response.body, {
+  const newResponse = new Response(response.body, {
     headers: cacheHeaders,
   });
 
@@ -48,7 +48,7 @@ const cacheFirst = async (request) => {
   return networkResponse;
 };
 
-const cacheLast = async (request) => {
+/*const cacheLast = async (request) => {
   return fetch(request)
     .then((response) => {
       cacheAppend(request, response.clone());
@@ -63,7 +63,7 @@ const cacheLast = async (request) => {
         return cacheResponse;
       });
     });
-};
+};*/
 
 const cacheClear = () => {
   caches

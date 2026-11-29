@@ -29,7 +29,7 @@ const registerServiceWorker = async () => {
 };
 
 const menuToggle = () => {
-  let menu = document.querySelector(".small-offscreen") as HTMLElement | null;
+  const menu = document.querySelector(".small-offscreen") as HTMLElement | null;
   if (menu) {
     console.log(menu.ariaHidden);
     switch (menu.ariaHidden) {
@@ -45,7 +45,7 @@ const menuToggle = () => {
 };
 
 const bindToggleMenu = () => {
-  let toggler = document.getElementById("menu-toggle-btn");
+  const toggler = document.getElementById("menu-toggle-btn");
   if (toggler) {
     toggler.onclick = menuToggle;
   } else {

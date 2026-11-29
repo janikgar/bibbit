@@ -1,24 +1,26 @@
+import { ScaledRecipeWithReport, Ingredient } from "@cooklang/cooklang";
+
 function autoComplete(event: Event) {
-  let targetElement = event.target as HTMLInputElement;
-  let value = targetElement.value;
+  const targetElement = event.target as HTMLInputElement;
+  const value = targetElement.value;
   if (value.length > 2) {
     searchByName(targetElement.value);
   }
   if (value.length == 0) {
-    let ac = document.getElementById("autocomplete");
+    const ac = document.getElementById("autocomplete");
     if (ac) {
       ac.innerHTML = "";
     }
   }
 }
 
-let searchBox: HTMLInputElement | null = null;
+let searchBox: HTMLInputElement | null;
 try {
   searchBox = document.getElementById("searchBox") as HTMLInputElement;
   if (searchBox) {
     searchBox.addEventListener("blur", () => {
       setTimeout(() => {
-        let ac = document.getElementById("autocomplete");
+        const ac = document.getElementById("autocomplete");
         if (ac) {
           ac.innerHTML = "";
         }
@@ -30,18 +32,21 @@ try {
   }
 } catch (e) {
   // In Node/test environment, document is not defined
+  console.log(e);
   console.log("Document API not available - running in test environment");
 }
 
 export function initDB() {
-  let request = window.indexedDB.open("bibbit", 1);
-  var db;
-  request.onerror = (event: any) => {
-    console.log(`indexeddb error: ${event.target}`);
+  const request: IDBOpenDBRequest = window.indexedDB.open("bibbit", 1);
+  let db;
+  request.onerror = (event: Event) => {
+    console.log("indexeddb error");
+    console.log(event);
   };
-  request.onupgradeneeded = (event: any) => {
-    db = event.target.result as IDBDatabase;
-    let objectStore = db.createObjectStore("recipes", { keyPath: "name" });
+  request.onupgradeneeded = (event: IDBVersionChangeEvent) => {
+    console.log(event);
+    db = request.result as IDBDatabase;
+    const objectStore = db.createObjectStore("recipes", { keyPath: "name" });
 
     objectStore.createIndex("name", "name", { unique: true });
     objectStore.createIndex("ingredients", "ingredients", {
@@ -56,37 +61,40 @@ export function initDB() {
 }
 
 export function searchByName(name: string) {
-  let lowerName = name.toLowerCase();
+  const lowerName = name.toLowerCase();
 
-  let request = window.indexedDB.open("bibbit", 1);
-  var db;
-  request.onerror = (event: any) => {
+  const request: IDBOpenDBRequest = window.indexedDB.open("bibbit", 1);
+  let db;
+  request.onerror = (event: Event) => {
     console.log(`indexeddb error: ${event.target}`);
   };
 
-  request.onsuccess = (event: any) => {
-    db = event.target.result as IDBDatabase;
-    let objectStore = db
+  request.onsuccess = (event: Event) => {
+    console.log(event);
+    db = request.result as IDBDatabase;
+    const objectStore = db
       .transaction("recipes", "readonly")
       .objectStore("recipes");
 
-    let successes = new Set<string>();
-    objectStore.openCursor().onsuccess = (event: any) => {
-      let cursor = event.target.result as IDBCursorWithValue;
+    const successes = new Set<string>();
+    const storeCursor = objectStore.openCursor();
+    storeCursor.onsuccess = (event: Event) => {
+      console.log(event);
+      const cursor = storeCursor.result as IDBCursorWithValue;
       if (cursor) {
-        let curName = cursor.value.name as string;
-        let lowerCurName = curName.toLowerCase();
+        const curName = cursor.value.name as string;
+        const lowerCurName = curName.toLowerCase();
 
         if (lowerCurName.includes(lowerName)) {
           successes.add(cursor.key.toString());
         } else {
-          let tags = cursor.value.tags as Array<string>;
+          const tags = cursor.value.tags as Array<string>;
           tags.forEach((tag) => {
             if (tag.includes(lowerName)) {
               successes.add(cursor.key.toString());
             }
           });
-          let ingredients = cursor.value.ingredients as Array<string>;
+          const ingredients = cursor.value.ingredients as Array<string>;
           ingredients.forEach((ingredient) => {
             if (ingredient.includes(lowerName)) {
               successes.add(cursor.key.toString());
@@ -95,7 +103,7 @@ export function searchByName(name: string) {
         }
         cursor.continue();
       }
-      let successArray = new Array();
+      const successArray = new Array<string>();
       successes.forEach((val) => {
         successArray.push(val);
       });
@@ -106,21 +114,21 @@ export function searchByName(name: string) {
 }
 
 function genAutocomplete(results: Array<string>) {
-  let acDiv = document.getElementById("autocomplete") as HTMLDivElement;
-  let acList = document.createElement("div");
+  const acDiv = document.getElementById("autocomplete") as HTMLDivElement;
+  const acList = document.createElement("div");
   acList.className = "list-group";
-  for (let result of results) {
-    let shortTitle = result.replace(" ", "-").toLowerCase();
-    let acListItem = document.createElement("a");
+  for (const result of results) {
+    const shortTitle = result.replace(" ", "-").toLowerCase();
+    const acListItem = document.createElement("a");
     acListItem.className = "list-group-item list-group-item-action";
     acListItem.href = `#${shortTitle}`;
     acListItem.innerText = result;
     acListItem.addEventListener("click", (event: Event) => {
       event.preventDefault();
       console.log("click");
-      let srcTarget = event.target as HTMLAnchorElement;
-      let destTarget = srcTarget.href.split("#")[1];
-      let destElement = document.getElementById(destTarget);
+      const srcTarget = event.target as HTMLAnchorElement;
+      const destTarget = srcTarget.href.split("#")[1];
+      const destElement = document.getElementById(destTarget);
       if (destElement) {
         destElement.dispatchEvent(new Event("click"));
         history.pushState(null, "", `/index.html#${destTarget}`);
@@ -134,31 +142,32 @@ function genAutocomplete(results: Array<string>) {
   }
 }
 
-export function addToDB(entry: any) {
-  let request = window.indexedDB.open("bibbit", 1);
-  var db;
-  request.onerror = (event: any) => {
+export function addToDB(entry: ScaledRecipeWithReport) {
+  const request: IDBOpenDBRequest = window.indexedDB.open("bibbit", 1);
+  let db;
+  request.onerror = (event: Event) => {
     console.log(`indexeddb error: ${event.target}`);
   };
-  request.onsuccess = (event: any) => {
-    db = event.target.result as IDBDatabase;
-    let transaction = db.transaction("recipes", "readwrite");
+  request.onsuccess = (event: Event) => {
+    console.log(event);
+    db = request.result as IDBDatabase;
+    const transaction = db.transaction("recipes", "readwrite");
 
     transaction.oncomplete = () => {
       // empty; can log in the future if desired for debugging
     };
-    transaction.onerror = (event: any) => {
-      let target = event.target as IDBRequest;
+    transaction.onerror = (event: Event) => {
+      const target = event.target as IDBRequest;
       console.log(target);
       console.log(`IDB transaction error: ${target.error}`);
     };
 
-    var ingredients = new Array<string>();
-    entry.recipe.ingredients.forEach((ingredient: any) => {
+    const ingredients = new Array<string>();
+    entry.recipe.ingredients.forEach((ingredient: Ingredient) => {
       ingredients.push(ingredient.name);
     });
 
-    let objectStore = transaction.objectStore("recipes");
+    const objectStore = transaction.objectStore("recipes");
     objectStore.put({
       name: entry.metadata["title"],
       tags: entry.metadata.tags,

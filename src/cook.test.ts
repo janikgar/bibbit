@@ -71,11 +71,6 @@ describe("estimateFraction", () => {
     const result = estimateFraction(quantity);
     expect(result).toBe("⅞");
   });
-
-  test("handles string input (returns as-is)", () => {
-    const result = estimateFraction("cups");
-    expect(result).toBe("cups");
-  });
 });
 
 describe("isInArray", () => {

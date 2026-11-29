@@ -20,7 +20,7 @@ export default {
       {
         test: /\.tsx?$/,
         use: "ts-loader",
-        exclude: /node-modules/,
+        exclude: [/node-modules/, /test.tsx?$/],
       },
       {
         test: /\.(ico|png)$/,
