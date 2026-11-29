@@ -1,13 +1,12 @@
 {
   "compilerOptions": {
     "lib": [
-      "es5",
-      "es2018",
+      "esnext",
       "dom",
       "WebWorker"
     ],
-    "target": "es2018",
-    "module": "preserve",
+    "target": "esnext",
+    "module": "esnext",
     "moduleResolution": "bundler",
     "rootDir": "./src",
     "outDir": "./dist",
