@@ -2,7 +2,7 @@ const cacheVersion = "v1";
 
 const cacheFirstDefaults = ["/", "/index.html"];
 
-const populateCache = async (resources) => {
+const populateCache = async (resources: RequestInfo[]) => {
   const cache = await caches.open(cacheVersion);
   cache.addAll(resources).catch((err) => {
     console.log(`error populating cache: ${err}`);
@@ -17,10 +17,10 @@ self.addEventListener("install", (event) => {
   event.waitUntil(initCache());
 });
 
-const cacheAppend = async function (request, response) {
+const cacheAppend = async function (request: Request, response: Response) {
   const cache = await caches.open(cacheVersion);
 
-  var cacheHeaders = new Headers();
+  const cacheHeaders = new Headers();
 
   response.headers.forEach((value, key) => {
     cacheHeaders.set(key, value);
@@ -38,8 +38,8 @@ const cacheAppend = async function (request, response) {
   });
 };
 
-const cacheFirst = async (request) => {
-  var cacheResponse = await caches.match(request);
+const cacheFirst = async (request: Request) => {
+  const cacheResponse = await caches.match(request);
   if (cacheResponse) {
     return cacheResponse;
   }
@@ -78,12 +78,12 @@ const cacheClear = () => {
 };
 
 const fetchManifest = async () => {
-  let manifestUrl =
+  const manifestUrl =
     "https://raw.githubusercontent.com/janikgar/drink-recipes/main/manifest.json";
-  let cachedManifest = await caches
+  const cachedManifest = await caches
     .match(manifestUrl)
     .then((response) => {
-      return response.json();
+      return response?.json();
     })
     .then((jsonResponse) => {
       return jsonResponse;
@@ -91,7 +91,7 @@ const fetchManifest = async () => {
     .catch((err) => {
       console.log(`no match: ${err}`);
     });
-  let remoteManifest = await fetch(manifestUrl)
+  const remoteManifest = await fetch(manifestUrl)
     .then((response) => {
       return response.json();
     })
