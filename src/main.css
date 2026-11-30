@@ -1,5 +1,4 @@
-/*@import "../node_modules/bootstrap/dist/css/bootstrap.min.css";*/
-/*@import "../node_modules/@picocss/pico/css/pico.colors.min.css";*/
+@import "../node_modules/@picocss/pico/css/pico.colors.min.css";
 @import "../node_modules/@picocss/pico/css/pico.blue.min.css";
 
 #menu-toggle,
@@ -33,7 +32,7 @@
     top: 5px;
     z-index: 1;
     width: 100vw;
-    background-color: #0f3888;
+    background-color: var(--pico-color-blue-750);
     box-shadow: 10px 10px 10px rgba(0, 0, 0, 0.5);
     border-radius: 10px;
     transition: 0.5s;
@@ -67,7 +66,7 @@
 .card {
   margin: 10px 10px 10px 10px;
   width: 400px;
-  background-color: #0f3888;
+  background-color: var(--pico-color-blue-750);
   padding: 0;
 }
 
@@ -80,25 +79,27 @@
 
 .card-title {
   display: block;
-  background-color: #0f3888;
+  background-color: var(--pico-color-blue-750);
   margin: 1rem 0.5rem 0 0.5rem;
 }
 
 .card-body {
-  background-color: #13171f;
+  background-color: var(--pico-background-color);
+  padding: 10px;
+  border: 1px solid var(--pico-color);
 }
 
 .card-footer {
-  background-color: #646b79;
+  background-color: var(--pico-color-zinc-550);
   margin: 0;
 }
 
 .tag-primary {
-  background-color: #0f3888;
+  background-color: var(--pico-color-blue-750);
 }
 
 .tag-secondary {
-  background-color: #1a1f28;
+  background-color: var(--pico-background-color);
 }
 
 .search {

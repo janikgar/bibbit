@@ -13,7 +13,7 @@ const initCache = async () => {
   populateCache(cacheFirstDefaults);
 };
 
-self.addEventListener("install", (event) => {
+self.addEventListener("install", (event: any) => {
   event.waitUntil(initCache());
 });
 
@@ -106,7 +106,7 @@ const fetchManifest = async () => {
   }
 };
 
-self.addEventListener("message", (event) => {
+self.addEventListener("message", (event: any) => {
   console.log(event.data);
   if (event.data === "refresh") {
     cacheClear();
@@ -124,7 +124,7 @@ self.addEventListener("message", (event) => {
   }
 });
 
-self.addEventListener("fetch", (event) => {
+self.addEventListener("fetch", (event: any) => {
   if (event.request.url in cacheFirstDefaults) {
     event.respondWith(cacheFirst(event.request));
   } else {
