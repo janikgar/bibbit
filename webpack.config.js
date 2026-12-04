@@ -14,7 +14,9 @@ export default {
   devServer: {
     hot: true,
   },
-  entry: "./src/index.html",
+  entry: {
+    index: './src/index.html',
+  },
   module: {
     rules: [
       {
@@ -74,16 +76,9 @@ export default {
     clean: true,
   },
   optimization: {
-    minimize: {
-      javascript: {
-        compress: {
-          drop_console: true,
-          pure_funcs: ["assert"],
-          global_defs: { DEBUG: false },
-        },
-      },
-    },
-    mangleWasmImports: true,
-    runtimeChunk: true,
+    /*runtimeChunk: true,
+    splitChunks: {
+      chunks: 'all',
+    },*/
   },
 };

@@ -1,5 +1,10 @@
-@import "../node_modules/@picocss/pico/css/pico.colors.min.css";
 @import "../node_modules/@picocss/pico/css/pico.blue.min.css";
+
+:root,
+:host {
+  --pico-color-blue-750: #0f3888;
+  --pico-color-zinc-550: #646b79;
+}
 
 #menu-toggle,
 #menu-toggle-btn {
