@@ -5,7 +5,7 @@
     "": {
       "name": "bibbit",
       "dependencies": {
-        "@cooklang/cooklang": "^0.20.0",
+        "@cooklang/cooklang": "^0.23.0",
         "@picocss/pico": "^2.1.1",
         "bootstrap": "^5.3.9",
         "postcss-loader": "^8.2.2",
@@ -237,7 +237,7 @@
 
     "@bcoe/v8-coverage": ["@bcoe/v8-coverage@0.2.3", "", {}, "sha512-0hYQ8SB4Db5zvZB4axdMHGwEaQjkZzFjQiN9LVYvIFB2nSUHW9tYpxWriPrWDASIxiaXax83REcLxuSdnGPZtw=="],
 
-    "@cooklang/cooklang": ["@cooklang/cooklang@0.20.0", "", {}, "sha512-72yhplf9hmGCk9jEiRe4+T70Im2vMOC1VjNfezJZ9rWlxhepISjY3sLDse5Ll4prVS6YXfxKKmF2KiV1JeBAeQ=="],
+    "@cooklang/cooklang": ["@cooklang/cooklang@0.23.0", "", {}, "sha512-TEYiK+c13S14YCH0rTrxLki4eItNBps/UVGoY9QYtAznYRL/uAHDZVxLogcNHWhWgoOP4Th3r9j224YTMQItSA=="],
 
     "@discoveryjs/json-ext": ["@discoveryjs/json-ext@1.1.0", "", {}, "sha512-Xc3VhU02wqZ1HvHRJUwL09HkZSTvidqY5Ya0NXBSYOxAp+Ln9dcJr9fySI+CkONzP3PekQo9WdzCv0PGER/mOA=="],
 

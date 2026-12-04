@@ -208,48 +208,43 @@ function parseRecipe(parseResult: ScaledRecipeWithReport) {
   const recipeTemplate =
     recipeHolder?.getElementsByTagName("template")[0].content;
   const recipeClone = recipeTemplate?.cloneNode(true) as HTMLElement;
-  const cardTitle = recipeClone?.querySelector(".card-title");
-  const cardBody = recipeClone?.querySelector(".card-body");
+  const cardTitle = recipeClone!.querySelector(".card-title");
+  const cardBody = recipeClone!.querySelector(".card-body");
 
   const dropdownList = document.getElementById("recipeDropdownList");
 
   let fullTitle: string;
   let shortTitle = "";
 
-  if (cardTitle) {
-    if (parseResult.metadata["title"]) {
-      fullTitle = parseResult.metadata["title"];
-      shortTitle = fullTitle.replace(/\W+/g, "-").toLowerCase();
-      /*cardTitle.innerHTML = `<div role="button" id="${shortTitle}">${fullTitle}</div>`;*/
-      cardTitle.innerHTML = fullTitle;
-      const cardParent = cardTitle.parentElement;
-      if (cardParent) {
-        cardParent.addEventListener("click", (event: Event) => {
-          const target = event.target as HTMLAnchorElement;
-          const targetChild = target.querySelector("a");
-          if (targetChild) {
-            const dest = targetChild.id;
-            history.pushState(null, "", `index.html#${dest}`);
-          }
-        });
+  if (parseResult.metadata["title"]) {
+    fullTitle = parseResult.metadata["title"];
+    shortTitle = fullTitle.replace(/\W+/g, "-").toLowerCase();
+    cardTitle!.innerHTML = `<span id="${shortTitle}">${fullTitle}</span>`;
+    const cardParent = cardTitle!.parentElement as HTMLDetailsElement;
+    cardParent!.addEventListener("click", (event: Event) => {
+      const target = event.target as HTMLSpanElement;
+      if (cardParent.open) {
+        history.pushState(null, "", `index.html`);
+      } else {
+        history.pushState(null, "", `index.html#${target.id}`);
       }
+    });
 
-      const dropdownListEntry = document.createElement("li");
-      dropdownListEntry.innerText = fullTitle;
+    const dropdownListEntry = document.createElement("li");
+    const dropdownListEntryLink = document.createElement("a");
+    dropdownListEntryLink.href = `#${shortTitle}`;
+    dropdownListEntryLink.innerText = fullTitle;
 
-      dropdownListEntry.addEventListener("click", (event) => {
-        event.preventDefault();
-        document.getElementById("closeButton")?.click();
-        const srcTarget = event.target as HTMLAnchorElement;
-        const destTarget = srcTarget.href.split("#")[1];
-        const destElement = document.getElementById(destTarget);
-        if (destElement) {
-          destElement.dispatchEvent(new Event("click"));
-        }
-      });
+    dropdownListEntryLink.addEventListener("click", (event) => {
+      document.getElementById("closeButton")?.click();
+      const target = event.currentTarget as HTMLAnchorElement;
+      const targetHash = target!.hash.split("#")[1];
+      const destElement = document.getElementById(targetHash);
+      destElement!.click();
+    });
 
-      dropdownList?.append(dropdownListEntry);
-    }
+    dropdownListEntry.append(dropdownListEntryLink);
+    dropdownList?.append(dropdownListEntry);
   }
 
   if (cardBody) {
