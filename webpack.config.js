@@ -10,13 +10,12 @@ export default {
   experiments: {
     css: true,
     html: true,
+    asyncWebAssembly: true,
   },
   devServer: {
     hot: true,
   },
-  entry: {
-    index: './src/index.html',
-  },
+  entry: './src/index.html',
   module: {
     rules: [
       {
@@ -44,6 +43,10 @@ export default {
         generator: {
           filename: "icons/[hash].svg",
         },
+      },
+      {
+        test: /\.wasm$/,
+        type: 'webassembly/async',
       },
     ],
   },

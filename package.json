@@ -6,6 +6,7 @@
   "scripts": {
     "build": "bun x webpack -c webpack.config.js",
     "test": "jest --coverage",
+    "analyze": "bun x webpack --profile --json > stats.json; mv stats.json dist/; bun x webpack-bundle-analyzer dist/stats.json",
     "serve": "bun x webpack serve"
   },
   "author": "",

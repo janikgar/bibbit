@@ -1,9 +1,5 @@
-import {
-  getNumericValue,
-  Parser,
-  ScaledRecipeWithReport,
-  Step,
-} from "@cooklang/cooklang";
+import { getNumericValue, Parser } from "@cooklang/cooklang";
+import type { ScaledRecipeWithReport, Step } from "@cooklang/cooklang";
 import { addToDB } from "./search";
 
 const baseUrl = "https://raw.githubusercontent.com/janikgar/drink-recipes/main";

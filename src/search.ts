@@ -1,4 +1,4 @@
-import { ScaledRecipeWithReport, Ingredient } from "@cooklang/cooklang";
+import type { ScaledRecipeWithReport, Ingredient } from "@cooklang/cooklang";
 
 function autoComplete(event: Event) {
   const targetElement = event.target as HTMLInputElement;
