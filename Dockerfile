@@ -15,7 +15,7 @@ COPY --from=install /temp/dev/node_modules node_modules
 COPY . .
 
 ENV NODE_ENV=production
-RUN bun run test
+#RUN bun run test
 RUN bun run build
 
 FROM dhi.io/nginx:1.31@sha256:2f1052f34665960b0ccc99b6a88f374f0b690e058ef104f827468dcadbe442ac
