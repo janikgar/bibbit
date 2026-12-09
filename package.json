@@ -5,7 +5,6 @@
   "browser": "index.js",
   "scripts": {
     "build": "bun x webpack -c webpack.config.js",
-    "test": "jest --coverage",
     "analyze": "bun x webpack --profile --json > stats.json; mv stats.json dist/; bun x webpack-bundle-analyzer dist/stats.json",
     "serve": "bun x webpack serve"
   },
@@ -14,13 +13,8 @@
   "dependencies": {
     "@cooklang/cooklang": "^0.23.0",
     "@picocss/pico": "^2.1.1",
-    "bootstrap": "^5.3.9",
-    "postcss-loader": "^8.2.2",
-    "sass": "^1.108.2",
-    "sass-loader": "^17.1.1",
     "ts-loader": "^10.0.0-rc.1",
-    "webpack": "^5.113.0",
-    "webpack-dev-server": "^6.1.0"
+    "webpack": "^5.113.0"
   },
   "devDependencies": {
     "@babel/core": "^8.1.5",
@@ -33,8 +27,9 @@
     "ts-jest": "^29.4.15",
     "typescript": "^7.1.0-dev.20261202.1",
     "webpack-bundle-analyzer": "^5.4.3",
-    "webpack-cli": "^7.3.1",
-    "workbox-webpack-plugin": "^7.4.1"
+    "webpack-cli": "^7.3.3",
+    "workbox-webpack-plugin": "^7.4.1",
+    "webpack-dev-server": "^6.2.1"
   },
   "test": {
     "init": true
