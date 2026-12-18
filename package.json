@@ -11,7 +11,7 @@
   "author": "",
   "license": "MIT",
   "dependencies": {
-    "@cooklang/cooklang": "^0.23.0",
+    "@cooklang/cooklang": "^0.24.0",
     "@picocss/pico": "^2.1.1",
     "ts-loader": "^10.0.0-rc.2",
     "webpack": "^5.113.0"
