@@ -1,6 +1,6 @@
 {
   "name": "bibbit",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "description": "",
   "browser": "index.js",
   "scripts": {
@@ -11,20 +11,20 @@
   "author": "",
   "license": "MIT",
   "dependencies": {
-    "@cooklang/cooklang": "^0.24.0",
+    "@cooklang/cooklang": "^0.24.3",
     "@picocss/pico": "^2.1.1",
-    "ts-loader": "^10.0.0-rc.2",
-    "webpack": "^5.114.0"
+    "ts-loader": "^10.0.0",
+    "webpack": "^5.114.5"
   },
   "devDependencies": {
-    "@babel/core": "^8.1.8",
+    "@babel/core": "^8.1.9",
     "@babel/preset-env": "^8.1.5",
     "@types/bootstrap": "^5.2.11",
     "@types/jest": "^30.0.0",
     "@types/node": "^26.6.12",
     "babel-jest": "^30.5.2",
     "jest": "^30.5.2",
-    "ts-jest": "^29.4.15",
+    "ts-jest": "^29.4.16",
     "typescript": "^7.1.2",
     "webpack-bundle-analyzer": "^5.4.3",
     "webpack-cli": "^8.0.0",
